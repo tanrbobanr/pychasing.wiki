@@ -82,17 +82,31 @@ with open("my_replay_file.replay", "rb") as replay:
 ```py
 # last updated: 19 September 2022
 
-# status code 200
+# status code 201
 {
-    "ball": "is life",
-    "boost": "over ball",
-    "chaser": True,
-    "chat": {
-        "Iceman": "No Problem.",
-        "YOU": "My Fault."
-    },
-    "name": "Can't Fly",
-    "steam_id": str, # the token holder's steam ID
-    "type": "regular" | "diamond" | "champion" | "gc"
+    "id": str, # the ID of the uploaded replay
+    "location": str # a link (https://ballchasing.com/replay/...) to the replay
 }
+
+# status code 400
+{
+    "error": str # fault on your end
+}
+
+# status code 409
+{
+    "id": str, # the ID of the uploaded replay
+    "location": str, # a link (https://ballchasing.com/replay/...) to the replay
+    "error": "duplicate replay",
+    "chat": {
+        "Poncho": "Whew.",
+        "YOU": "Oops"
+    }
+}
+
+# status code 500
+{
+    "error": str # fault on ballchasing's end
+}
+
 ```
